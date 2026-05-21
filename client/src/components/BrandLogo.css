@@ -1,0 +1,226 @@
+:root {
+  --brand-serif: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+  --brand-tagline: 'Nanum Myeongjo', 'Batang', 'Apple Myungjo', serif;
+  --brand-color-lumi: #8f7355;
+  --brand-color-jeong: #2a2520;
+  --brand-glow: #d4b87a;
+  --brand-glow-soft: rgba(212, 184, 122, 0.45);
+  --brand-logo-header-size: 1.35rem;
+  --brand-logo-symbol-size: 1.65rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  line-height: 1;
+  color: inherit;
+}
+
+.brand-logo__stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42em;
+}
+
+.brand-logo__tagline {
+  display: block;
+  font-family: var(--brand-tagline);
+  font-size: var(--brand-logo-tagline-size, 0.58rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  line-height: 1.55;
+  color: var(--brand-color-lumi);
+  opacity: 0.88;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.brand-logo--nav .brand-logo__tagline {
+  --brand-logo-tagline-size: 0.5rem;
+  letter-spacing: 0.14em;
+  opacity: 0.82;
+}
+
+.brand-logo--inline .brand-logo__tagline {
+  --brand-logo-tagline-size: 0.52rem;
+}
+
+.brand-logo__cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.brand-logo--suffix-outside .brand-logo__cluster {
+  gap: 0.75em;
+}
+
+/* —— 심볼 (스탠드 조명 실루엣) —— */
+.brand-logo__symbol {
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+  color: var(--brand-color-jeong);
+}
+
+.brand-logo__symbol-svg {
+  width: var(--brand-logo-symbol-size);
+  height: auto;
+  overflow: visible;
+}
+
+.brand-logo__symbol-shade {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.brand-logo__symbol-stem {
+  stroke: currentColor;
+  stroke-width: 0.85;
+  stroke-linecap: round;
+}
+
+.brand-logo__symbol-base {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.75;
+}
+
+.brand-logo__symbol-glow {
+  fill: var(--brand-glow);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 3px var(--brand-glow-soft));
+}
+
+/* —— 워드마크 —— */
+.brand-logo__wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--brand-serif);
+  font-size: var(--brand-logo-text-size, var(--brand-logo-header-size));
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.brand-logo__lumi,
+.brand-logo__jeong {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.brand-logo__lumi {
+  color: var(--brand-color-lumi);
+}
+
+.brand-logo__jeong {
+  color: var(--brand-color-jeong);
+}
+
+.brand-logo__letter {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+/* LUMI — I 위 반짝이는 해 */
+.brand-logo__i-wrap {
+  position: relative;
+  display: inline-block;
+  padding-top: 0.55em;
+}
+
+.brand-logo__i-sun {
+  position: absolute;
+  top: -0.15em;
+  left: 50%;
+  width: 0.95em;
+  height: 0.95em;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.brand-logo__sun-core {
+  fill: var(--brand-glow);
+  filter: drop-shadow(0 0 3px var(--brand-glow-soft));
+}
+
+.brand-logo__sun-rays line {
+  stroke: var(--brand-glow);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.brand-logo__sun-sparkle {
+  fill: var(--brand-glow);
+  opacity: 0.9;
+}
+
+.brand-logo__sun-sparkle--sm {
+  opacity: 0.65;
+  transform-origin: center;
+}
+
+.brand-logo__suffix {
+  margin-left: 0.38em;
+  font-family: var(--brand-serif);
+  font-size: 0.48em;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--brand-color-jeong);
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.brand-logo__suffix--outside {
+  margin: 0;
+  padding-left: 0.85rem;
+  font-size: 0.52em;
+  color: var(--brand-color-jeong);
+  opacity: 1;
+  font-weight: 400;
+  align-self: center;
+  border-left: 1px solid rgba(42, 37, 32, 0.18);
+}
+
+/* —— Nav / Admin —— */
+.brand-logo--nav,
+.brand-logo--admin {
+  --brand-logo-text-size: var(--brand-logo-header-size);
+  --brand-logo-symbol-size: 1.65rem;
+}
+
+/* —— Footer / inline —— */
+.brand-logo--inline {
+  --brand-logo-text-size: 1.05em;
+  --brand-logo-symbol-size: 1.15em;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --brand-logo-header-size: 1.15rem;
+  }
+
+  .brand-logo--nav .brand-logo__tagline {
+    --brand-logo-tagline-size: 0.44rem;
+    letter-spacing: 0.1em;
+    white-space: normal;
+    max-width: 11.5rem;
+  }
+
+  .brand-logo--nav,
+  .brand-logo--admin {
+    --brand-logo-symbol-size: 1.35rem;
+  }
+
+  .brand-logo--suffix-outside .brand-logo__cluster {
+    gap: 0.55em;
+  }
+
+  .brand-logo__suffix--outside {
+    padding-left: 0.55rem;
+  }
+}

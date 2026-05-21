@@ -1,0 +1,370 @@
+.order-complete {
+  --oc-bg: #f7f5f2;
+  --oc-ink: #1c1916;
+  --oc-muted: #8a837a;
+  --oc-line: #e8e4de;
+  --oc-warm: #c4a574;
+  --oc-warm-soft: rgba(196, 165, 116, 0.22);
+  --oc-serif: 'Cormorant Garamond', Georgia, serif;
+  --oc-sans: 'Montserrat', system-ui, sans-serif;
+
+  min-height: 100vh;
+  background: var(--oc-bg);
+  color: var(--oc-ink);
+  font-family: var(--oc-sans);
+}
+
+.order-complete__main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.order-complete__status {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--oc-muted);
+  letter-spacing: 0.04em;
+}
+
+.order-complete__card {
+  position: relative;
+  padding: 2.25rem 1.5rem 2rem;
+  background: #fffef9;
+  border: 1px solid var(--oc-line);
+  overflow: hidden;
+}
+
+.order-complete__card--success {
+  text-align: center;
+}
+
+.order-complete__card--failed {
+  text-align: center;
+  background: #faf8f6;
+  border-color: #e0dcd6;
+}
+
+.order-complete__glow {
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  width: 12rem;
+  height: 12rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--oc-warm-soft) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.order-complete__eyebrow {
+  position: relative;
+  margin: 0 0 1.25rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  color: var(--oc-muted);
+  font-weight: 500;
+}
+
+.order-complete__headline {
+  position: relative;
+  margin: 0 0 0.65rem;
+  font-family: var(--oc-serif);
+  font-size: clamp(1.55rem, 5vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.order-complete__headline--failed {
+  margin-bottom: 1rem;
+  color: var(--oc-ink);
+}
+
+.order-complete__sub {
+  margin: 0 0 2rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--oc-muted);
+  font-weight: 400;
+}
+
+/* —— 빛의 여정 —— */
+.order-complete__journey {
+  position: relative;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.order-complete__journey::before {
+  content: '';
+  position: absolute;
+  left: 0.35rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: var(--oc-line);
+}
+
+.order-complete__journey-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0 0.75rem;
+  align-items: start;
+  padding: 0.55rem 0;
+}
+
+.order-complete__journey-dot {
+  position: relative;
+  z-index: 1;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.2rem;
+  border-radius: 50%;
+  background: var(--oc-line);
+  box-sizing: border-box;
+}
+
+.order-complete__journey-step--done .order-complete__journey-dot {
+  background: var(--oc-warm);
+  box-shadow: 0 0 0 3px var(--oc-warm-soft);
+}
+
+.order-complete__journey-step--active .order-complete__journey-dot {
+  background: var(--oc-ink);
+  box-shadow: 0 0 12px var(--oc-warm-soft);
+}
+
+.order-complete__journey-step--upcoming .order-complete__journey-label {
+  color: #b5aea4;
+}
+
+.order-complete__journey-step--active .order-complete__journey-label {
+  color: var(--oc-ink);
+  font-weight: 500;
+}
+
+.order-complete__journey-step--done .order-complete__journey-label {
+  color: var(--oc-muted);
+}
+
+.order-complete__journey-step-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  min-width: 0;
+}
+
+.order-complete__journey-label {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+/* —— 입금 안내 —— */
+.order-complete__bank {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  text-align: left;
+  color: #6f6760;
+  background: #f5f2ec;
+  border: 1px solid var(--oc-line);
+}
+
+/* —— 주문 요약 · 배송 —— */
+.order-complete__section-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--oc-muted);
+  text-align: left;
+}
+
+.order-complete__summary,
+.order-complete__shipping {
+  margin-bottom: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--oc-line);
+  text-align: left;
+}
+
+.order-complete__items-section {
+  margin-bottom: 1.25rem;
+}
+
+.order-complete__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.order-complete__item {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.order-complete__item-img {
+  width: 4.5rem;
+  height: 5.5rem;
+  object-fit: cover;
+  background: #f0ece6;
+  border: 1px solid var(--oc-line);
+}
+
+.order-complete__item-body {
+  min-width: 0;
+}
+
+.order-complete__item-name {
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--oc-ink);
+  word-break: keep-all;
+}
+
+.order-complete__item-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #6f6760;
+}
+
+.order-complete__item-color {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.order-complete__order-no,
+.order-complete__amount {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.order-complete__label {
+  color: var(--oc-muted);
+  font-weight: 500;
+}
+
+.order-complete__extras {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #6f6760;
+}
+
+.order-complete__shipping-list {
+  margin: 0;
+}
+
+.order-complete__shipping-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.35rem 0.75rem;
+  padding: 0.45rem 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  border-bottom: 1px solid #f0ece6;
+}
+
+.order-complete__shipping-row:last-child {
+  border-bottom: none;
+}
+
+.order-complete__shipping-row dt {
+  margin: 0;
+  color: var(--oc-muted);
+  font-weight: 500;
+}
+
+.order-complete__shipping-row dd {
+  margin: 0;
+  color: var(--oc-ink);
+  word-break: keep-all;
+}
+
+.order-complete__fail-hint {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--oc-muted);
+}
+
+.order-complete__fail-detail {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #7a6f62;
+  background: #f5f2ec;
+  border: 1px solid var(--oc-line);
+}
+
+/* —— 액션 —— */
+.order-complete__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--oc-line);
+}
+
+.order-complete__primary {
+  display: block;
+  padding: 0.9rem 1rem;
+  background: var(--oc-ink);
+  color: #faf9f6;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background 0.15s ease;
+}
+
+.order-complete__primary:hover {
+  background: #3d3832;
+}
+
+.order-complete__secondary {
+  display: block;
+  padding: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--oc-muted);
+  text-decoration: none;
+  text-align: center;
+}
+
+.order-complete__secondary:hover {
+  color: var(--oc-ink);
+}

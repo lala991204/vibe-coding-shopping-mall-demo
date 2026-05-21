@@ -1,0 +1,227 @@
+.checkout-page {
+  --co-bg: #faf9f7;
+  --co-ink: #1a1816;
+  --co-muted: #8a837c;
+  --co-line: #e5e1db;
+  --co-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  min-height: 100vh;
+  background: var(--co-bg);
+  color: var(--co-ink);
+  font-family: var(--co-sans);
+}
+
+.checkout-page__main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.checkout-page__title {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.checkout-page__status,
+.checkout-page__empty {
+  text-align: center;
+  color: var(--co-muted);
+}
+
+.checkout-page__link {
+  color: var(--co-ink);
+}
+
+.checkout-page__layout {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 800px) {
+  .checkout-page__layout {
+    grid-template-columns: 1fr 16rem;
+    align-items: start;
+  }
+
+  .checkout-page__summary {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.checkout-page__hint {
+  margin: -0.35rem 0 1rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--co-muted);
+}
+
+.checkout-page__section--gift {
+  padding: 1rem;
+  border: 1px dashed var(--co-line);
+  background: #fff;
+}
+
+.checkout-page__gift-badge {
+  margin: 0 0 0.75rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--co-muted);
+}
+
+.checkout-page__section h2 {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.checkout-page__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--co-line);
+}
+
+.checkout-page__item {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--co-line);
+}
+
+.checkout-page__item img {
+  width: 4rem;
+  height: 5rem;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.checkout-page__item-name {
+  margin: 0 0 0.25rem;
+  font-size: 0.88rem;
+}
+
+.checkout-page__item-meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--co-muted);
+}
+
+.checkout-page__color-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.checkout-page__item-price {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.checkout-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.checkout-page__field--full {
+  grid-column: 1 / -1;
+}
+
+.checkout-page__grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--co-muted);
+}
+
+.checkout-page__grid input,
+.checkout-page__grid textarea {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--co-line);
+  border-radius: 4px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  background: #fff;
+}
+
+.checkout-page__summary {
+  padding: 1.25rem;
+  border: 1px solid var(--co-line);
+  background: #fff;
+}
+
+.checkout-page__summary dl {
+  margin: 0 0 1rem;
+}
+
+.checkout-page__summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.checkout-page__summary dt {
+  color: var(--co-muted);
+}
+
+.checkout-page__summary dd {
+  margin: 0;
+}
+
+.checkout-page__total {
+  margin-top: 0.75rem !important;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--co-line);
+  font-weight: 600;
+}
+
+.checkout-page__note {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--co-muted);
+}
+
+.checkout-page__error {
+  margin: 0 0 0.75rem;
+  font-size: 0.82rem;
+  color: #9a3b3b;
+}
+
+.checkout-page__submit {
+  width: 100%;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  border: none;
+  background: var(--co-ink);
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.checkout-page__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkout-page__back {
+  display: block;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--co-muted);
+}

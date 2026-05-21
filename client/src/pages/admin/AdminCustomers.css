@@ -1,0 +1,11 @@
+.admin-customers__address {
+  max-width: 14rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--admin-muted, #8a8a8a);
+  word-break: keep-all;
+}
+
+.admin-customers-table td {
+  vertical-align: middle;
+}

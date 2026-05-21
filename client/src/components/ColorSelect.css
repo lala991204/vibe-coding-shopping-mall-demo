@@ -1,0 +1,109 @@
+.color-select--compact {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.color-select--detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.color-select--detail .color-select__swatches {
+  gap: 0.4rem;
+}
+
+.color-select--detail .color-select__swatch-btn {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.color-select--detail .color-select__swatch-btn--active {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 0 1.5px var(--color-select-ink, #1a1816);
+}
+
+.color-select--detail .color-select__native--full {
+  height: 3.85rem;
+  padding: 0 2.25rem 0 1rem;
+  font-size: 0.9rem;
+}
+
+.color-select__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.color-select__swatch-btn {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.color-select__swatch-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.color-select__swatch-btn--active {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 0 2px var(--color-select-ink, #1a1816);
+}
+
+.color-select__swatch-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.color-select__swatch {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.color-select__native {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 2rem 0 0.75rem;
+  border: 1px solid var(--color-select-line, #e5e1db);
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238a837c' d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.75rem center;
+  font-size: 0.82rem;
+  font-family: inherit;
+  color: var(--color-select-ink, #1a1816);
+  cursor: pointer;
+  appearance: none;
+}
+
+.color-select__native--full {
+  width: 100%;
+  max-width: 100%;
+}
+
+.color-select__native:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.color-select__native:focus-visible {
+  outline: 2px solid var(--color-select-ink, #1a1816);
+  outline-offset: 2px;
+}
