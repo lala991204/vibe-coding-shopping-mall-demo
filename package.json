@@ -1,0 +1,12 @@
+{
+  "name": "shopping-mall-demo",
+  "private": true,
+  "description": "Heroku entry — API lives in server/",
+  "scripts": {
+    "start": "node server/index.js",
+    "heroku-postbuild": "npm ci --prefix server --omit=dev"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}
