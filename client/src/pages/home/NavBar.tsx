@@ -110,7 +110,7 @@ function NavBarComponent({
   useEffect(() => {
     if (!search?.open) return
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') search.onToggle()
+      if (e.key === 'Escape') search?.onToggle()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

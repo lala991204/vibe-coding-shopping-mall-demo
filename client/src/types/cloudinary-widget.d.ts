@@ -16,6 +16,7 @@ interface CloudinaryUploadWidget {
     options?: { files?: string[]; defaultSource?: string },
   ) => void
   close: () => void
+  destroy?: () => void
 }
 
 interface CloudinaryUploadWidgetOptions {
